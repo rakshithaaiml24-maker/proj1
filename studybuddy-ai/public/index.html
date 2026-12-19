@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyBuddy AI – Smart Study Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header><h1>📚 StudyBuddy AI <span class="mut" style="font-weight:400">smart study planner</span></h1>
+<div><button id="demo" class="sm">Load demo data</button> <button id="reset" class="sm">Reset</button></div></header>
+<nav id="nav"></nav>
+
+<section id="v-dash">
+ <div class="grid g4" id="stats"></div><div style="height:14px"></div>
+ <div class="grid g2">
+  <div class="card"><h2>Smart priorities</h2><div id="prio"></div></div>
+  <div class="card"><h2>Recommendations</h2><div id="recs"></div><button id="aiRec" class="pri sm" style="margin-top:8px">Ask AI agent for a full review</button></div>
+ </div>
+</section>
+
+<section id="v-subj" class="hide">
+ <div class="grid g2">
+  <div class="card"><h2>Add a subject</h2>
+   <div class="grid g2">
+    <div><label>Subject</label><input id="sName" placeholder="e.g. Physics"></div>
+    <div><label>Exam date</label><input id="sExam" type="date"></div>
+    <div><label>Difficulty (1–5)</label><select id="sDiff"><option>1<option>2<option selected>3<option>4<option>5</select></div>
+    <div><label>Importance (1–5)</label><select id="sImp"><option>1<option>2<option selected>3<option>4<option>5</select></div>
+    <div><label>Syllabus covered (%)</label><input id="sCov" type="number" min="0" max="100" value="0"></div>
+    <div><label>Topics (comma separated)</label><input id="sTop" placeholder="Optics, Motion, Heat"></div>
+   </div><button id="addSub" class="pri" style="margin-top:10px">Add subject</button></div>
+  <div>
+   <div class="card"><h2>Preferences</h2><div class="grid g2">
+    <div><label>Study hours / day</label><input id="pHours" type="number" min="1" max="14" step="0.5"></div>
+    <div><label>Session length (min)</label><input id="pSes" type="number" min="15" max="120" step="5"></div>
+    <div><label>Break length (min)</label><input id="pBrk" type="number" min="0" max="30" step="5"></div>
+    <div><label>Preferred time</label><select id="pPref"><option value="morning">Morning (8:00)<option value="afternoon">Afternoon (14:00)<option value="evening">Evening (18:00)</select></div>
+   </div></div>
+   <div class="card"><h2>Log a test score</h2><div class="grid g2">
+    <div><label>Subject</label><select id="tSub"></select></div>
+    <div><label>Topic</label><input id="tTop" placeholder="Topic name"></div>
+    <div><label>Score (%)</label><input id="tScore" type="number" min="0" max="100"></div>
+    <div style="align-self:end"><button id="addScore" class="pri">Save score</button></div></div></div>
+  </div>
+ </div>
+ <div class="card"><h2>Your subjects</h2><div id="sublist"></div></div>
+</section>
+
+<section id="v-sched" class="hide">
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Timetable</h2><button id="gen" class="pri">Generate / adaptive replan</button></div>
+ <p class="mut">Replanning keeps what you finished, flags missed sessions, and gives struggling subjects extra time.</p><div id="sched"></div></div>
+</section>
+
+<section id="v-prog" class="hide">
+ <div class="card"><h2>This week: planned vs completed (minutes)</h2><div id="chart" class="chart"></div>
+  <p class="mut"><span class="tag" style="background:var(--line);color:var(--ink)">planned</span> <span class="tag" style="background:var(--ok);color:#fff">done</span></p></div>
+ <div class="grid g2"><div class="card"><h2>Performance by subject</h2><div id="perf"></div></div>
+ <div class="card"><h2>Needs attention</h2><div id="weak"></div></div></div>
+</section>
+
+<section id="v-coach" class="hide">
+ <div class="card"><h2>🤖 AI study agent</h2>
+  <p class="mut">The agent reads your data and acts: adds subjects, logs scores, changes settings, marks sessions and replans your timetable.</p>
+  <div class="chips">
+   <button class="sm" data-q="Run my daily check-in: review my status, replan if anything was missed, and tell me what to focus on today.">Daily check-in</button>
+   <button class="sm" data-q="Do a weekly review of my progress and performance and give me 3 concrete ways to improve my learning efficiency.">Weekly review</button>
+   <button class="sm" data-q="I only have 2 hours a day this week. Adjust my settings and replan.">Less time this week</button>
+   <button class="sm" data-q="Which topics should I worry about most and why?">Weak spots</button></div>
+  <div id="msgs"></div>
+  <div style="display:flex;gap:8px"><input id="q" placeholder="Ask or instruct the agent, e.g. I scored 45 on Optics in Physics"><button id="send" class="pri">Send</button></div>
+ </div>
+</section>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
